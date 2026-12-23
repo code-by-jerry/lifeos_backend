@@ -1,0 +1,22 @@
+{$APP_DOMAIN:lifeos-api.builddock.website} {
+    root * /var/www/html/public
+    encode zstd gzip
+
+    # Basic security headers
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    # Block access to hidden files (e.g. .env, .git)
+    @hidden {
+        path */.*
+        not path /.well-known/*
+    }
+    respond @hidden 404
+
+    php_fastcgi app:9000
+    file_server
+}
